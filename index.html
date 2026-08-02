@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Project Bahandi - 3D Cultural Map</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <div id="loadingScreen">
+        <div class="spinner"></div>
+        <h1>Project Bahandi</h1>
+        <p id="loadingProgressText">Loading 3D Scene... 0%</p>
+    </div>
+
+    <header id="mainHeader">
+        <div class="header-logo">
+            <h2>Project Bahandi</h2>
+        </div>
+        <nav class="header-nav">
+            <a href="#">Home</a>
+            <a href="#" class="active">Interactive Map</a>
+            <a href="#">About</a>
+            <a href="#">Contact</a>
+        </nav>
+    </header>
+
+    <div id="appContainer">
+
+        <aside id="landmarkPanel">
+            <div id="landmarkHeader">
+                <h3>HERITAGE LANDMARKS</h3>
+                <button id="filterToggleBtn" title="Filter Landmarks">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <polygon points="22 3 2 3 10 12.46 10 19 14 21 14 12.46 22 3"></polygon>
+                    </svg>
+                </button>
+            </div>
+
+            <div id="searchContainer">
+                <input type="text" id="landmarkSearch" placeholder="Search landmarks...">
+            </div>
+
+            <div id="filterPanel" class="filter-control-panel hidden">
+                <h3>Filter Landmarks</h3>
+                <div class="filter-group">
+                    <label for="region-select">Region:</label>
+                    <select id="region-select">
+                        <option value="molo">Molo, Iloilo City</option>
+                        <option value="jaro" disabled>Jaro, Iloilo City</option>
+                    </select>
+                </div>
+                <div class="filter-group">
+                    <label for="category-select">Type:</label>
+                    <select id="category-select">
+                        <option value="all">All Landmarks</option>
+                        <option value="church">Churches / Religious</option>
+                        <option value="mansion">Ancestral Houses</option>
+                        <option value="plaza">Plazas & Parks</option>
+                    </select>
+                </div>
+                <button id="applyFilterBtn" class="filter-btn-placeholder" type="button">Apply Filters</button>
+            </div>
+
+            <div id="landmarkMenu"></div>
+        </aside>
+
+        <button id="sidebarToggleBtn" title="Toggle Sidebar">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <polyline points="15 18 9 12 15 6"></polyline>
+            </svg>
+        </button>
+
+        <main id="viewerContainer">
+            <canvas id="viewerCanvas"></canvas>
+            <div id="labelContainer"></div>
+
+            <div id="zoomControls">
+                <button id="zoomInBtn" title="Zoom In">+</button>
+                <button id="zoomOutBtn" title="Zoom Out">−</button>
+            </div>
+
+            <button id="backButton">Reset View</button>
+        </main>
+
+        <aside id="infoDrawer" class="drawer-closed">
+            <button id="drawerCloseBtn" class="drawer-close">×</button>
+            <div id="drawerContent">
+                <img id="drawerImage" src="" alt="Landmark Preview">
+                
+                <div class="drawer-header-text">
+                    <span id="drawerBadge" class="landmark-badge">1</span>
+                    <div>
+                        <h2 id="drawerTitle">Landmark Title</h2>
+                        <span id="drawerSubtitle">Subtitle</span>
+                    </div>
+                </div>
+
+                <div id="drawerTagsContainer" class="drawer-tags-container"></div>
+
+                <div class="drawer-section">
+                    <h4>Overview</h4>
+                    <p id="drawerDescription">Landmark summary description...</p>
+                </div>
+
+                <div class="drawer-actions">
+                    <button id="open360Btn" class="btn-360">🌐 360° Panorama View</button>
+                    <button id="detailsToggleBtn" class="btn-details">📜 Heritage Details</button>
+                </div>
+
+                <div id="detailsBox" class="details-box hidden">
+                    <h4>Heritage Status</h4>
+                    <p id="drawerStatus">-</p>
+                    <h4>Historical & Cultural Significance</h4>
+                    <p id="drawerSignificance">-</p>
+                </div>
+            </div>
+        </aside>
+
+    </div>
+
+    <div id="panoramaModal" class="panorama-modal hidden">
+        <div class="panorama-window">
+            <div class="panorama-header">
+                <h3 id="panoramaTitle">360° Panorama View</h3>
+                <button id="closePanoramaBtn">× Close</button>
+            </div>
+            <iframe id="panoramaFrame" src="" allowfullscreen loading="lazy"></iframe>
+        </div>
+    </div>
+
+    <script type="importmap">
+    {
+      "imports": {
+        "three": "https://unpkg.com/three@0.179.1/build/three.module.js",
+        "three/addons/": "https://unpkg.com/three@0.179.1/examples/jsm/"
+      }
+    }
+    </script>
+
+    <script type="module" src="js/viewer3d.js"></script>
+
+</body>
+
+</html>
